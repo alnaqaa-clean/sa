@@ -553,16 +553,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       description: channel + ' | ' + location
     });
 
-    // Separate custom events so WhatsApp and phone clicks can be reported independently.
-    if (channel === 'whatsapp') {
-      window.ttq.track('WhatsAppClick', {
-        description: location
-      });
-    } else if (channel === 'phone_call') {
-      window.ttq.track('PhoneCallClick', {
-        description: location
-      });
-    }
+
   }
 
   document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
