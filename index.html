@@ -534,49 +534,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </nav>
 
 
-<!-- TikTok Contact Channel Tracking Start -->
-<script>
-(function () {
-  function getButtonLocation(link) {
-    if (link.closest('.site-header')) return 'header';
-    if (link.closest('.hero')) return 'hero';
-    if (link.closest('.final')) return 'final_cta';
-    if (link.closest('.sticky-actions')) return 'sticky_bar';
-    return 'other';
-  }
 
-  function sendTikTokContactEvents(channel, location) {
-    if (!window.ttq || typeof window.ttq.track !== 'function') return;
-
-    // Standard conversion event used for Contact optimization/reporting.
-    window.ttq.track('Contact', {
-      description: channel + ' | ' + location
-    });
-
-
-  }
-
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      sendTikTokContactEvents('whatsapp', getButtonLocation(link));
-    });
-  });
-
-  document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      var href = link.getAttribute('href');
-      sendTikTokContactEvents('phone_call', getButtonLocation(link));
-
-      // Small delay gives the browser time to queue the Pixel event before opening the dialer.
-      event.preventDefault();
-      setTimeout(function () {
-        window.location.href = href;
-      }, 180);
-    });
-  });
-})();
-</script>
-<!-- TikTok Contact Channel Tracking End -->
 
 </body>
 </html>
